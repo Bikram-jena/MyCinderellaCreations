@@ -327,7 +327,14 @@ const iconMap = {
 
 function IconGlyph({ name, size = 22, className = "" }) {
   const Glyph = iconMap[name] || Sparkles;
-  return <Glyph size={size} strokeWidth={1.75} className={className} aria-hidden="true" />;
+  return (
+    <Glyph
+      size={size}
+      strokeWidth={1.75}
+      className={className}
+      aria-hidden="true"
+    />
+  );
 }
 
 function normalizePath(path) {
@@ -336,7 +343,9 @@ function normalizePath(path) {
 }
 
 export default function App() {
-  const [route, setRoute] = useState(() => normalizePath(window.location.pathname));
+  const [route, setRoute] = useState(() =>
+    normalizePath(window.location.pathname),
+  );
   const pendingSection = useRef(null);
 
   const routes = useMemo(
@@ -362,7 +371,9 @@ export default function App() {
       window.history.pushState({}, "", nextRoute);
       setRoute(nextRoute);
     } else if (sectionId) {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document
+        .getElementById(sectionId)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
     } else {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -380,7 +391,9 @@ export default function App() {
     pendingSection.current = null;
     requestAnimationFrame(() => {
       if (sectionId) {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document
+          .getElementById(sectionId)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
@@ -405,7 +418,10 @@ export default function App() {
       { threshold: 0.16 },
     );
     revealItems.forEach((item, index) => {
-      item.style.setProperty("--reveal-delay", `${Math.min(index * 45, 360)}ms`);
+      item.style.setProperty(
+        "--reveal-delay",
+        `${Math.min(index * 45, 360)}ms`,
+      );
       observer.observe(item);
     });
     return () => observer.disconnect();
@@ -413,7 +429,10 @@ export default function App() {
 
   useEffect(() => {
     const updateParallax = () => {
-      document.documentElement.style.setProperty("--parallax", `${window.scrollY * 0.12}px`);
+      document.documentElement.style.setProperty(
+        "--parallax",
+        `${window.scrollY * 0.12}px`,
+      );
     };
     updateParallax();
     window.addEventListener("scroll", updateParallax, { passive: true });
@@ -444,7 +463,11 @@ function Header({ route, navigate }) {
 
   return (
     <header className="site-header">
-      <button className="brand-mark" onClick={() => handleNavigate("/")} aria-label="My Cinderella Creations home">
+      <button
+        className="brand-mark"
+        onClick={() => handleNavigate("/")}
+        aria-label="My Cinderella Creations home"
+      >
         <span className="crest">
           <IconGlyph name="Crown" size={22} />
         </span>
@@ -475,7 +498,11 @@ function Header({ route, navigate }) {
         <span>{phoneDisplay}</span>
       </a>
 
-      <button className="icon-button menu-button" onClick={() => setOpen((value) => !value)} aria-label="Open menu">
+      <button
+        className="icon-button menu-button"
+        onClick={() => setOpen((value) => !value)}
+        aria-label="Open menu"
+      >
         <IconGlyph name={open ? "X" : "Menu"} size={24} />
       </button>
 
@@ -518,7 +545,10 @@ function LoadingScreen() {
   if (!visible) return null;
 
   return (
-    <div className={`loading-screen ${leave ? "leaving" : ""}`} aria-label="Loading My Cinderella Creations">
+    <div
+      className={`loading-screen ${leave ? "leaving" : ""}`}
+      aria-label="Loading My Cinderella Creations"
+    >
       <div className="loader-crest">
         <IconGlyph name="Crown" size={42} />
       </div>
@@ -597,8 +627,12 @@ function AmbientMusic() {
     const context = new AudioContext();
     audioRef.current = context;
     const motif = () => {
-      [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) => playTone(context, frequency, index * 0.18));
-      [392, 493.88].forEach((frequency, index) => playTone(context, frequency, 1.1 + index * 0.34));
+      [523.25, 659.25, 783.99, 1046.5].forEach((frequency, index) =>
+        playTone(context, frequency, index * 0.18),
+      );
+      [392, 493.88].forEach((frequency, index) =>
+        playTone(context, frequency, 1.1 + index * 0.34),
+      );
     };
     motif();
     timerRef.current = window.setInterval(motif, 5200);
@@ -616,7 +650,12 @@ function AmbientMusic() {
   useEffect(() => () => stopMusic(), []);
 
   return (
-    <button className="music-toggle" onClick={playing ? stopMusic : startMusic} aria-pressed={playing} aria-label="Toggle royal background music">
+    <button
+      className="music-toggle"
+      onClick={playing ? stopMusic : startMusic}
+      aria-pressed={playing}
+      aria-label="Toggle royal background music"
+    >
       <IconGlyph name={playing ? "Volume2" : "VolumeX"} size={20} />
     </button>
   );
@@ -647,7 +686,11 @@ function HomePage({ navigate }) {
 function HeroSection({ navigate }) {
   return (
     <section className="hero-section" id="home">
-      <img className="hero-image" src={assets.hero} alt="Moonlit palace entrance with luxury celebration decor" />
+      <img
+        className="hero-image"
+        src={assets.hero}
+        alt="Moonlit palace entrance with luxury celebration decor"
+      />
       <div className="hero-veil" />
       <div className="star-field" />
       <div className="floating-royal crown-one">
@@ -666,15 +709,22 @@ function HeroSection({ navigate }) {
         </div>
         <h1 data-reveal>Where Every Celebration Becomes a Fairytale</h1>
         <p data-reveal>
-          Luxury weddings, quinceaneras, linen rentals, event styling, and complete venue transformations designed with
-          royal blue drama, pearl elegance, silver shimmer, and soft gold candlelight.
+          Luxury weddings, quinceaneras, linen rentals, event styling, and
+          complete venue transformations designed with royal blue drama, pearl
+          elegance, silver shimmer, and soft gold candlelight.
         </p>
         <div className="hero-actions" data-reveal>
-          <button className="btn btn-primary" onClick={() => navigate("/booking")}>
+          <button
+            className="btn btn-primary"
+            onClick={() => navigate("/booking")}
+          >
             Book Consultation
             <IconGlyph name="ArrowRight" size={18} />
           </button>
-          <button className="btn btn-glass" onClick={() => navigate("/", "transformations")}>
+          <button
+            className="btn btn-glass"
+            onClick={() => navigate("/", "transformations")}
+          >
             Explore Transformations
             <IconGlyph name="Sparkles" size={18} />
           </button>
@@ -724,10 +774,15 @@ function LegacySection() {
               <IconGlyph name="ShieldCheck" size={28} />
               <span>Trusted by families for 24+ years</span>
             </div>
-            <h3>From first idea to final sparkle, every detail is guided with care.</h3>
+            <h3>
+              From first idea to final sparkle, every detail is guided with
+              care.
+            </h3>
             <p>
-              The brand blends experienced planning with a palace-inspired eye: grand entrances, glowing tablescapes,
-              linen texture, floral balance, and the kind of reveal guests remember long after midnight.
+              The brand blends experienced planning with a palace-inspired eye:
+              grand entrances, glowing tablescapes, linen texture, floral
+              balance, and the kind of reveal guests remember long after
+              midnight.
             </p>
             <div className="crest-row" aria-label="Brand strengths">
               {["Experience", "Rentals", "Styling", "Setup"].map((item) => (
@@ -812,8 +867,14 @@ function BeforeAfterSection() {
             <div className="empty-room-lines" />
             <span className="comparison-label before-label">Before</span>
           </div>
-          <div className="comparison-after" style={{ clipPath: `inset(0 ${100 - reveal}% 0 0)` }}>
-            <img src={assets.wedding} alt="Luxury wedding ballroom transformation" />
+          <div
+            className="comparison-after"
+            style={{ clipPath: `inset(0 ${100 - reveal}% 0 0)` }}
+          >
+            <img
+              src={assets.wedding}
+              alt="Luxury wedding ballroom transformation"
+            />
             <span className="comparison-label after-label">After</span>
           </div>
           <div className="comparison-handle" style={{ left: `${reveal}%` }}>
@@ -844,14 +905,22 @@ function RoyalGallerySection({ navigate }) {
             title="Portfolio moments with palace-level presence"
             copy="A glimpse into ballroom layouts, floral tablescapes, stage decor, entrance arches, and refined event textures."
           />
-          <button className="btn btn-outline" onClick={() => navigate("/gallery")} data-reveal>
+          <button
+            className="btn btn-outline"
+            onClick={() => navigate("/gallery")}
+            data-reveal
+          >
             View Full Gallery
             <IconGlyph name="Image" size={18} />
           </button>
         </div>
         <div className="gallery-grid">
           {galleryItems.slice(0, 6).map((item, index) => (
-            <article className={`gallery-card gallery-card-${index + 1}`} key={item.title} data-reveal>
+            <article
+              className={`gallery-card gallery-card-${index + 1}`}
+              key={item.title}
+              data-reveal
+            >
               <img src={item.image} alt={item.title} />
               <div>
                 <span>{item.tag}</span>
@@ -867,16 +936,31 @@ function RoyalGallerySection({ navigate }) {
 }
 
 function RentalCatalogSection({ full = false }) {
-  const [filter, setFilter] = useState({ color: "All", texture: "All", occasion: "All" });
+  const [filter, setFilter] = useState({
+    color: "All",
+    texture: "All",
+    occasion: "All",
+  });
 
   const filterGroups = {
     color: ["All", "Royal Blue", "Pearl White", "Silver", "Soft Gold", "Blush"],
-    texture: ["All", "Satin", "Velvet", "Sequin", "Organza", "Drape", "Crystal", "Stretch"],
+    texture: [
+      "All",
+      "Satin",
+      "Velvet",
+      "Sequin",
+      "Organza",
+      "Drape",
+      "Crystal",
+      "Stretch",
+    ],
     occasion: ["All", "Wedding", "Quinceanera", "Gala"],
   };
 
   const filteredProducts = rentalProducts.filter((product) =>
-    Object.entries(filter).every(([key, value]) => value === "All" || product[key] === value),
+    Object.entries(filter).every(
+      ([key, value]) => value === "All" || product[key] === value,
+    ),
   );
 
   return (
@@ -895,7 +979,11 @@ function RentalCatalogSection({ full = false }) {
             <SectionIntro
               align="left"
               eyebrow="Linen rental palace catalog"
-              title={full ? "Full inventory showcase" : "Textures, colors, and finishing details for every table"}
+              title={
+                full
+                  ? "Full inventory showcase"
+                  : "Textures, colors, and finishing details for every table"
+              }
               copy="Filter by color, texture, and occasion to explore the pieces that shape the room before florals and lighting even begin."
             />
 
@@ -908,7 +996,9 @@ function RentalCatalogSection({ full = false }) {
                       <button
                         className={filter[key] === value ? "active" : ""}
                         key={value}
-                        onClick={() => setFilter((current) => ({ ...current, [key]: value }))}
+                        onClick={() =>
+                          setFilter((current) => ({ ...current, [key]: value }))
+                        }
                       >
                         {value}
                       </button>
@@ -920,8 +1010,14 @@ function RentalCatalogSection({ full = false }) {
 
             <div className="product-grid">
               {filteredProducts.map((product) => (
-                <article className="product-card" key={product.name} data-reveal>
-                  <div className={`swatch swatch-${product.color.replace(/\s+/g, "-").toLowerCase()}`} />
+                <article
+                  className="product-card"
+                  key={product.name}
+                  data-reveal
+                >
+                  <div
+                    className={`swatch swatch-${product.color.replace(/\s+/g, "-").toLowerCase()}`}
+                  />
                   <h3>{product.name}</h3>
                   <p>{product.accent}</p>
                   <div className="product-tags">
@@ -957,8 +1053,9 @@ function QuinceaneraDreamsSection({ navigate }) {
           <span className="kicker">Quinceanera dreams</span>
           <h2>Sweet 15 celebrations with a graceful royal reveal</h2>
           <p>
-            From stage design to entrance concepts, each quinceanera is shaped around the guest of honor's personality,
-            color palette, and once-in-a-lifetime family moment.
+            From stage design to entrance concepts, each quinceanera is shaped
+            around the guest of honor's personality, color palette, and
+            once-in-a-lifetime family moment.
           </p>
           <ul>
             {packages.map((item) => (
@@ -968,7 +1065,10 @@ function QuinceaneraDreamsSection({ navigate }) {
               </li>
             ))}
           </ul>
-          <button className="btn btn-primary" onClick={() => navigate("/booking")}>
+          <button
+            className="btn btn-primary"
+            onClick={() => navigate("/booking")}
+          >
             Plan a Sweet 15
             <IconGlyph name="ArrowRight" size={18} />
           </button>
@@ -993,8 +1093,9 @@ function WeddingDreamsSection({ navigate }) {
           <span className="kicker">Wedding dreams</span>
           <h2>Romantic wedding styling with polished palace restraint</h2>
           <p>
-            A wedding should feel elevated without feeling overdone. My Cinderella Creations layers ceremony beauty,
-            reception flow, linen texture, candlelight, and floral balance into one cohesive story.
+            A wedding should feel elevated without feeling overdone. My
+            Cinderella Creations layers ceremony beauty, reception flow, linen
+            texture, candlelight, and floral balance into one cohesive story.
           </p>
           <ul>
             {packages.map((item) => (
@@ -1004,7 +1105,10 @@ function WeddingDreamsSection({ navigate }) {
               </li>
             ))}
           </ul>
-          <button className="btn btn-primary" onClick={() => navigate("/services")}>
+          <button
+            className="btn btn-primary"
+            onClick={() => navigate("/services")}
+          >
             Explore Packages
             <IconGlyph name="ArrowRight" size={18} />
           </button>
@@ -1029,7 +1133,11 @@ function TestimonialsHall({ navigate, full = false }) {
             copy="Real celebrations are emotional. The design process should feel equally thoughtful, calm, and cared for."
           />
           {!full && (
-            <button className="btn btn-outline" onClick={() => navigate("/testimonials")} data-reveal>
+            <button
+              className="btn btn-outline"
+              onClick={() => navigate("/testimonials")}
+              data-reveal
+            >
               All Reviews
               <IconGlyph name="Quote" size={18} />
             </button>
@@ -1037,8 +1145,15 @@ function TestimonialsHall({ navigate, full = false }) {
         </div>
 
         <div className="testimonial-grid">
-          {(full ? testimonials.concat(testimonials.slice(0, 2)) : testimonials).map((testimonial, index) => (
-            <article className="testimonial-card" key={`${testimonial.name}-${index}`} data-reveal>
+          {(full
+            ? testimonials.concat(testimonials.slice(0, 2))
+            : testimonials
+          ).map((testimonial, index) => (
+            <article
+              className="testimonial-card"
+              key={`${testimonial.name}-${index}`}
+              data-reveal
+            >
               <IconGlyph name="Quote" size={28} />
               <p>"{testimonial.quote}"</p>
               <footer>
@@ -1050,12 +1165,18 @@ function TestimonialsHall({ navigate, full = false }) {
         </div>
 
         <div className="video-testimonial" data-reveal>
-          <button className="play-button" aria-label="Video testimonial placeholder">
+          <button
+            className="play-button"
+            aria-label="Video testimonial placeholder"
+          >
             <IconGlyph name="PlayCircle" size={36} />
           </button>
           <div>
             <span>Video testimonial option</span>
-            <p>Ready for client highlight reels, venue walkthroughs, and reveal moments.</p>
+            <p>
+              Ready for client highlight reels, venue walkthroughs, and reveal
+              moments.
+            </p>
           </div>
         </div>
       </div>
@@ -1128,16 +1249,24 @@ function MeetNormaSection({ navigate }) {
         </div>
         <div className="founder-copy" data-reveal>
           <span className="kicker">Meet Norma</span>
-          <h2>A founder's eye for beauty, trust, and once-in-a-lifetime memories</h2>
+          <h2>
+            A founder's eye for beauty, trust, and once-in-a-lifetime memories
+          </h2>
           <p>
-            Norma brings more than two decades of experience to every family celebration. Her work is rooted in listening
-            first, then transforming the room with balance, elegance, and details that feel personal.
+            Norma brings more than two decades of experience to every family
+            celebration. Her work is rooted in listening first, then
+            transforming the room with balance, elegance, and details that feel
+            personal.
           </p>
           <p>
-            My Cinderella Creations is for clients who want the event to feel emotional, premium, and beautifully
-            coordinated without losing the warmth of a family milestone.
+            My Cinderella Creations is for clients who want the event to feel
+            emotional, premium, and beautifully coordinated without losing the
+            warmth of a family milestone.
           </p>
-          <button className="btn btn-outline" onClick={() => navigate("/about")}>
+          <button
+            className="btn btn-outline"
+            onClick={() => navigate("/about")}
+          >
             Read the Story
             <IconGlyph name="Heart" size={18} />
           </button>
@@ -1150,18 +1279,30 @@ function MeetNormaSection({ navigate }) {
 function BookingBallroomSection({ full = false }) {
   const handleSubmit = (event) => {
     event.preventDefault();
-    window.alert("Thank you. Please call " + phoneDisplay + " to complete your consultation request.");
+    window.alert(
+      "Thank you. Please call " +
+        phoneDisplay +
+        " to complete your consultation request.",
+    );
   };
 
   return (
-    <section className={`section booking-section ${full ? "booking-page-section" : ""}`} id="booking">
+    <section
+      className={`section booking-section ${full ? "booking-page-section" : ""}`}
+      id="booking"
+    >
       <div className="section-shell booking-layout">
         <div className="booking-copy" data-reveal>
           <span className="kicker">Booking ballroom</span>
-          <h2>{full ? "Reserve your consultation" : "Tell us what kind of fairytale you are planning"}</h2>
+          <h2>
+            {full
+              ? "Reserve your consultation"
+              : "Tell us what kind of fairytale you are planning"}
+          </h2>
           <p>
-            Share the practical details and the dream details. The team can shape a clear styling, rental, and setup plan
-            around your celebration.
+            Share the practical details and the dream details. The team can
+            shape a clear styling, rental, and setup plan around your
+            celebration.
           </p>
           <a className="phone-panel" href={phoneHref}>
             <IconGlyph name="Phone" size={26} />
@@ -1208,11 +1349,17 @@ function BookingBallroomSection({ full = false }) {
           </label>
           <label className="form-wide">
             Theme preference
-            <input type="text" placeholder="Royal blue, silver, pearl white, crystal glow..." />
+            <input
+              type="text"
+              placeholder="Royal blue, silver, pearl white, crystal glow..."
+            />
           </label>
           <label className="form-wide">
             Message
-            <textarea rows="4" placeholder="Venue, city, rental needs, inspiration, and must-have moments." />
+            <textarea
+              rows="4"
+              placeholder="Venue, city, rental needs, inspiration, and must-have moments."
+            />
           </label>
           <button className="btn btn-primary form-wide" type="submit">
             Send Inquiry
@@ -1236,17 +1383,32 @@ function SocialProofSection({ navigate }) {
             copy="An Instagram-style glimpse of the brand's most shareable details: arches, linens, candlelight, stages, and sparkle."
           />
           <div className="social-links" data-reveal>
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
               <IconGlyph name="Instagram" size={20} />
             </a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+            >
               <IconGlyph name="Facebook" size={20} />
             </a>
           </div>
         </div>
         <div className="social-grid">
           {galleryItems.slice(0, 6).map((item) => (
-            <button className="social-tile" key={item.title} onClick={() => navigate("/gallery")} data-reveal>
+            <button
+              className="social-tile"
+              key={item.title}
+              onClick={() => navigate("/gallery")}
+              data-reveal
+            >
               <img src={item.image} alt={item.title} />
               <span>
                 <IconGlyph name="Sparkles" size={16} />
@@ -1274,10 +1436,17 @@ function FAQSection() {
         />
         <div className="faq-list">
           {faqs.map((faq, index) => (
-            <article className={`faq-item ${active === index ? "open" : ""}`} key={faq.question} data-reveal>
+            <article
+              className={`faq-item ${active === index ? "open" : ""}`}
+              key={faq.question}
+              data-reveal
+            >
               <button onClick={() => setActive(active === index ? -1 : index)}>
                 <span>{faq.question}</span>
-                <IconGlyph name={active === index ? "Minus" : "Plus"} size={20} />
+                <IconGlyph
+                  name={active === index ? "Minus" : "Plus"}
+                  size={20}
+                />
               </button>
               <div className="faq-answer">
                 <p>{faq.answer}</p>
@@ -1298,11 +1467,15 @@ function FinalCtaSection({ navigate }) {
           <span className="kicker">Midnight invitation</span>
           <h2>Your Fairytale Starts Here</h2>
           <p>
-            Let My Cinderella Creations transform your wedding, Sweet 15, or milestone celebration into a room that feels
-            timeless, glamorous, and deeply personal.
+            Let My Cinderella Creations transform your wedding, Sweet 15, or
+            milestone celebration into a room that feels timeless, glamorous,
+            and deeply personal.
           </p>
           <div className="cta-actions">
-            <button className="btn btn-primary" onClick={() => navigate("/booking")}>
+            <button
+              className="btn btn-primary"
+              onClick={() => navigate("/booking")}
+            >
               Book Now
               <IconGlyph name="CalendarCheck" size={18} />
             </button>
@@ -1349,13 +1522,16 @@ function AboutPage({ navigate }) {
           </div>
           <div data-reveal>
             <p>
-              Since 2002, the brand has focused on the moments families remember most: the first look at the room, the
-              walk through the entrance, the tables glowing under candlelight, and the feeling that the celebration was
-              made just for them.
+              Since 2002, the brand has focused on the moments families remember
+              most: the first look at the room, the walk through the entrance,
+              the tables glowing under candlelight, and the feeling that the
+              celebration was made just for them.
             </p>
             <p>
-              Norma's approach is personal and polished. She listens for the emotional center of the event, then builds a
-              design plan through linens, florals, lighting, stage details, rental inventory, and installation flow.
+              Norma's approach is personal and polished. She listens for the
+              emotional center of the event, then builds a design plan through
+              linens, florals, lighting, stage details, rental inventory, and
+              installation flow.
             </p>
           </div>
         </div>
@@ -1364,13 +1540,25 @@ function AboutPage({ navigate }) {
       <LegacySection />
       <section className="section palace-band">
         <div className="section-shell">
-          <SectionIntro eyebrow="Values" title="Luxury with warmth at the center" />
+          <SectionIntro
+            eyebrow="Values"
+            title="Luxury with warmth at the center"
+          />
           <div className="values-grid">
             {[
               ["Trust", "Clear guidance and dependable event-day care."],
-              ["Beauty", "A refined eye for balance, color, texture, and glow."],
-              ["Family", "Celebrations that honor the people behind the milestone."],
-              ["Transformation", "Rooms designed to feel unforgettable at first sight."],
+              [
+                "Beauty",
+                "A refined eye for balance, color, texture, and glow.",
+              ],
+              [
+                "Family",
+                "Celebrations that honor the people behind the milestone.",
+              ],
+              [
+                "Transformation",
+                "Rooms designed to feel unforgettable at first sight.",
+              ],
             ].map(([title, copy]) => (
               <article className="value-card" key={title} data-reveal>
                 <IconGlyph name="Star" size={24} />
@@ -1402,17 +1590,32 @@ function ServicesPage({ navigate }) {
             {
               title: "The Royal Styling Package",
               copy: "Complete event design for ceremony, reception, stage, tablescapes, linens, and installation.",
-              points: ["Design consultation", "Mood board", "Rental plan", "Setup coordination"],
+              points: [
+                "Design consultation",
+                "Mood board",
+                "Rental plan",
+                "Setup coordination",
+              ],
             },
             {
               title: "The Linen Palace Package",
               copy: "Premium linen rental direction for color, texture, chair styling, and table layers.",
-              points: ["Tablecloths", "Runners", "Napkins", "Chair covers and sashes"],
+              points: [
+                "Tablecloths",
+                "Runners",
+                "Napkins",
+                "Chair covers and sashes",
+              ],
             },
             {
               title: "The Grand Reveal Package",
               copy: "Stage, entrance, photo moment, and focal area design for high-impact celebrations.",
-              points: ["Backdrop styling", "Lighting mood", "Floral accents", "Statement details"],
+              points: [
+                "Backdrop styling",
+                "Lighting mood",
+                "Floral accents",
+                "Statement details",
+              ],
             },
           ].map((item) => (
             <article className="package-card" key={item.title} data-reveal>
@@ -1441,7 +1644,10 @@ function ServicesPage({ navigate }) {
 function GalleryPage() {
   const [filter, setFilter] = useState("All");
   const tags = ["All", "Wedding", "Quinceanera", "Rentals", "Entrance"];
-  const visible = filter === "All" ? galleryItems : galleryItems.filter((item) => item.tag === filter);
+  const visible =
+    filter === "All"
+      ? galleryItems
+      : galleryItems.filter((item) => item.tag === filter);
 
   return (
     <>
@@ -1455,7 +1661,11 @@ function GalleryPage() {
         <div className="section-shell">
           <div className="gallery-filters" data-reveal>
             {tags.map((tag) => (
-              <button key={tag} className={filter === tag ? "active" : ""} onClick={() => setFilter(tag)}>
+              <button
+                key={tag}
+                className={filter === tag ? "active" : ""}
+                onClick={() => setFilter(tag)}
+              >
                 {tag}
               </button>
             ))}
@@ -1549,7 +1759,11 @@ function ContactPage() {
               USA event consultations and service-area bookings
             </p>
           </div>
-          <div className="service-map" data-reveal aria-label="Service area map visual">
+          <div
+            className="service-map"
+            data-reveal
+            aria-label="Service area map visual"
+          >
             <div className="map-grid" />
             <span className="map-pin">
               <IconGlyph name="MapPin" size={32} />
@@ -1580,8 +1794,8 @@ function LuxuryFooter({ navigate }) {
             <span>My Cinderella Creations</span>
           </button>
           <p>
-            Luxury wedding and quinceanera decor, linen rentals, event styling, planning, and palace-inspired venue
-            transformations since 2002.
+            Luxury wedding and quinceanera decor, linen rentals, event styling,
+            planning, and palace-inspired venue transformations since 2002.
           </p>
           <a className="footer-phone" href={phoneHref}>
             <IconGlyph name="Phone" size={18} />
@@ -1607,21 +1821,38 @@ function LuxuryFooter({ navigate }) {
 
         <div>
           <h3>Services</h3>
-          {["Wedding Styling", "Quinceanera Decor", "Linen Rentals", "Venue Transformation", "Custom Themes"].map(
-            (item) => (
-              <span key={item}>{item}</span>
-            ),
-          )}
+          {[
+            "Wedding Styling",
+            "Quinceanera Decor",
+            "Linen Rentals",
+            "Venue Transformation",
+            "Custom Themes",
+          ].map((item) => (
+            <span key={item}>{item}</span>
+          ))}
         </div>
 
         <div>
           <h3>Service areas</h3>
-          <p>USA event consultations, weddings, quinceaneras, linen rentals, and destination requests by appointment.</p>
+          <p>
+            USA event consultations, weddings, quinceaneras, linen rentals, and
+            destination requests by appointment.
+          </p>
           <div className="footer-socials">
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" aria-label="Instagram">
+            <a
+              href="https://www.instagram.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+            >
               <IconGlyph name="Instagram" size={18} />
             </a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer" aria-label="Facebook">
+            <a
+              href="https://www.facebook.com/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+            >
               <IconGlyph name="Facebook" size={18} />
             </a>
           </div>
@@ -1629,7 +1860,31 @@ function LuxuryFooter({ navigate }) {
       </div>
       <div className="footer-bottom">
         <span>© 2026 My Cinderella Creations. All rights reserved.</span>
-        <span>Design by CodeCanvaX</span>
+        <span style={{ whiteSpace: "nowrap" }}>
+          Design by{" "}
+          <a
+            href="https://www.codecanvax.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline",
+              fontWeight: "700",
+              color: "#d4af37",
+              textDecoration: "none",
+              letterSpacing: "0.5px",
+            }}
+            onMouseEnter={(e) => {
+              e.target.style.color = "#ffffff";
+              e.target.style.textShadow = "0 0 10px rgba(212,175,55,0.8)";
+            }}
+            onMouseLeave={(e) => {
+              e.target.style.color = "#d4af37";
+              e.target.style.textShadow = "none";
+            }}
+          >
+            CodeCanvaX
+          </a>
+        </span>
       </div>
     </footer>
   );
